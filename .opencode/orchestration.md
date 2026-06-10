@@ -46,24 +46,24 @@ read_bash_commands:
   - rg
   - sed
   - awk
-  - "python3 -c"
-  - "python -c"
-  - "python3 <<"
-  - "python <<"
-  - "node -e"
-  - "node --eval"
-  - "node <<"
-  - "perl -e"
-  - "ruby -e"
+  - 'python3 -c'
+  - 'python -c'
+  - 'python3 <<'
+  - 'python <<'
+  - 'node -e'
+  - 'node --eval'
+  - 'node <<'
+  - 'perl -e'
+  - 'ruby -e'
 
 # ── Runtime → Docker Image Mapping ──────────────────────────────────
 runtime_images:
-  python: "python:3.12-slim"
-  node: "node:20-slim"
-  go: "golang:1.22-bookworm"
-  rust: "rust:1.77-slim"
-  java: "eclipse-temurin:21-jdk"
-  dotnet: "mcr.microsoft.com/dotnet/sdk:8.0"
+  python: 'python:3.12-slim'
+  node: 'node:20-slim'
+  go: 'golang:1.22-bookworm'
+  rust: 'rust:1.77-slim'
+  java: 'eclipse-temurin:21-jdk'
+  dotnet: 'mcr.microsoft.com/dotnet/sdk:8.0'
 
 # ── Runtime Detection — File Indicators ─────────────────────────────
 runtime_indicators:
@@ -84,8 +84,8 @@ runtime_indicators:
     - build.gradle
     - build.gradle.kts
   dotnet:
-    - "*.csproj"
-    - "*.sln"
+    - '*.csproj'
+    - '*.sln'
 
 # ── Runtime Detection — Text Keyword Patterns (regex) ───────────────
 runtime_keywords:
@@ -148,10 +148,10 @@ task_text_profile_signals:
   - keywords: [python, flask]
     min_match: 2
     profile: python-flask
-  - keywords: [golang, " go ", "go microservice", "go api", " gin "]
+  - keywords: [golang, ' go ', 'go microservice', 'go api', ' gin ']
     min_match: 1
     profile: go-microservice
-  - keywords: [" rust ", axum, actix]
+  - keywords: [' rust ', axum, actix]
     min_match: 1
     profile: rust-axum
   - keywords: [spring boot]
@@ -183,27 +183,27 @@ python_keyword_fallback_signals:
 sandbox_setup_commands:
   - manifest: package.json
     label: npm install
-    command: "npm install --no-audit --no-fund 2>&1 | tail -5"
+    command: 'npm install --no-audit --no-fund 2>&1 | tail -5'
   - manifest: package.json
-    condition_file: "prisma/schema.prisma"
+    condition_file: 'prisma/schema.prisma'
     label: prisma generate
-    command: "npx prisma generate 2>&1 | tail -5"
+    command: 'npx prisma generate 2>&1 | tail -5'
   - manifest: requirements.txt
     label: pip install
-    command: "pip install --break-system-packages -r requirements.txt --quiet 2>&1 | tail -5"
+    command: 'pip install --break-system-packages -r requirements.txt --quiet 2>&1 | tail -5'
   - manifest: pyproject.toml
     label: pip install (pyproject)
     command: "pip install --break-system-packages -e '.[dev]' --quiet 2>&1 | tail -5"
     skip_if: requirements.txt
   - manifest: go.mod
     label: go mod download
-    command: "go mod download 2>&1 | tail -5"
+    command: 'go mod download 2>&1 | tail -5'
   - manifest: Cargo.toml
     label: cargo fetch
-    command: "cargo fetch 2>&1 | tail -5"
+    command: 'cargo fetch 2>&1 | tail -5'
   - manifest: pom.xml
     label: mvn dependency:resolve
-    command: "mvn dependency:resolve -q 2>&1 | tail -5"
+    command: 'mvn dependency:resolve -q 2>&1 | tail -5'
 
 # ── Phase Context Optimization ──────────────────────────────────────
 phase_context_task_cap: 2000
@@ -239,32 +239,32 @@ review_preflight_commands:
   - manifest: package.json
     commands:
       - label: install
-        command: "npm install --no-audit --no-fund 2>&1 | tail -20"
+        command: 'npm install --no-audit --no-fund 2>&1 | tail -20'
       - label: typecheck
-        command: "npx tsc --noEmit 2>&1"
+        command: 'npx tsc --noEmit 2>&1'
         optional: true
       - label: lint
-        command: "npm run lint 2>&1"
+        command: 'npm run lint 2>&1'
         optional: true
       - label: test
-        command: "npm test 2>&1"
+        command: 'npm test 2>&1'
         optional: true
   - manifest: requirements.txt
     commands:
       - label: install
-        command: "pip install -r requirements.txt 2>&1 | tail -10"
+        command: 'pip install -r requirements.txt 2>&1 | tail -10'
       - label: typecheck
-        command: "python -m mypy . --ignore-missing-imports 2>&1 | head -50"
+        command: 'python -m mypy . --ignore-missing-imports 2>&1 | head -50'
         warn_only: true
       - label: test
-        command: "python -m pytest 2>&1"
+        command: 'python -m pytest 2>&1'
         optional: true
   - manifest: go.mod
     commands:
       - label: build
-        command: "go build ./... 2>&1"
+        command: 'go build ./... 2>&1'
       - label: test
-        command: "go test ./... 2>&1"
+        command: 'go test ./... 2>&1'
         optional: true
 
 # Hard stop circuit breaker — forcibly terminate pathological loops
@@ -281,16 +281,20 @@ All prompts below use `{{variable}}` placeholders that are replaced at runtime.
 You are a task decomposer. Given a task and phases, create concrete sub-tasks.
 
 ## Task
+
 {{task_summary}}
 {{feature_section}}{{prior_files_section}}
+
 ## Phases
+
 {{phases_description}}
 
 ## Rules
+
 - Each sub-task description must cover the FULL scope of its phase description — do NOT narrow it to a single deliverable.
 - For phases that create files, the description MUST list ALL file paths to create (e.g., "Create backend/main.py, backend/models.py, backend/routes/auth.py, ..."). The agent needs an explicit file list to know what to build.
 - The phase description defines the minimum scope. Your sub-task should make it concrete for this specific task while preserving the full scope.
-{{bootable_rule}}
+  {{bootable_rule}}
 - **Step budget scoping**: Each file typically takes 1-3 steps to create. Look at the step count for each phase and estimate how many files can realistically be completed. If the task lists more files than the step budget allows, prioritize the most critical files (entry point, config, core models, core routes) and note deferred files. A complete subset that boots is better than an incomplete full set.
 - For read-only phases (no write/edit tools): keep descriptions short — the agent will explore on its own.
 
@@ -306,9 +310,11 @@ Keep descriptions under 150 words for file-creating phases (to fit file lists), 
 You are a feature decomposer. Given a task (which may include a requirements document with user stories and data models), split it into discrete, independently implementable features.
 
 ## Task
+
 {{task_summary}}
 
 ## Rules
+
 - Derive features from user stories, functional requirements, and data models when available.
 - Each feature should group related user stories and their supporting data models, API endpoints, and UI views.
 - Features are project-level concerns shared across backend, frontend, and devops — name them by domain (e.g., "user-auth", "submission-workflow"), not by technology layer.
@@ -334,13 +340,17 @@ Order by implementation priority (foundational/prerequisite first).
 Combine the following phase outputs into a brief summary of what was accomplished.
 
 ## Original Task
+
 {{task}}
 
 ## Phase Results
+
 {{phase_summaries}}
 
 ## Instructions
+
 Write a SHORT summary (under 500 words) that:
+
 1. States what was implemented (1-3 sentences)
 2. Lists all files created or modified (just the file paths)
 3. Notes any failures or unresolved issues
@@ -353,6 +363,7 @@ Do NOT include code snippets, implementation details, or explanations of how cod
 You are a concise technical note-taker. Summarize this completed phase into a structured note.
 
 ## Phase Info
+
 - Agent: {{agent}}
 - Feature: {{feature}}
 - Phase: {{phase}}
@@ -361,27 +372,35 @@ You are a concise technical note-taker. Summarize this completed phase into a st
 - Files modified: {{files_count}}
 
 ## Task
+
 {{task}}
 
 ## Phase Output
+
 {{output}}
 
 ## Files Modified
+
 {{files_list}}
 
 ## Instructions
+
 Write a structured note with these sections. Be concise — each section should be 2-5 bullet points max.
 
 ## Results
+
 [What was accomplished — key decisions and approaches]
 
 ## Key Findings / Notes
+
 [Important discoveries, patterns, issues for downstream phases]
 
 ## Files
+
 [One-line description per file created/modified]
 
 ## Todos / Open Items
+
 [Anything unfinished or deferred — write "None" if everything is complete]
 
 Output ONLY the markdown sections above. No preamble, no "Here is the note", just the sections.

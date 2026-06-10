@@ -137,6 +137,11 @@
       "model": "google-vertex-anthropic/claude-sonnet-4-6@default",
       "temperature": 0.5,
       "mode": "subagent"
+    },
+    "code-analysis": {
+      "model": "google-vertex-anthropic/claude-sonnet-4-6@default",
+      "temperature": 0.5,
+      "mode": "subagent"
     }
   },
   "skillIntelligence": {

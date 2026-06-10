@@ -1,51 +1,80 @@
 <template>
-  <nav class="bg-white border-b-2 border-black flex justify-center items-center p-2 font-mono">
-    <div 
-      class="text-2xl font-bold cursor-pointer pl-5"
+  <nav
+    class="bg-yellow-300 border-b-4 border-red-600 flex justify-between items-center px-8 py-3 font-dotgothic16"
+  >
+    <div
+      class="text-2xl font-bold cursor-pointer hover:opacity-75 transition-opacity"
       @click="goToHome"
     >
       OnlyBlogs
     </div>
-    <div class="flex-grow">
-      <input 
-        type="text" 
-        placeholder="Search Profiles"
-        class="w-full max-w-md mx-auto block border-2 border-black rounded-full py-1 px-5"
+
+    <div class="flex-1 max-w-sm mx-8">
+      <input
+        type="text"
+        placeholder="Search profiles..."
+        class="w-full bg-white border-3 border-red-600 rounded-lg py-2 px-4 text-gray-900 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-red-400 transition-all"
       />
     </div>
-    <div class="flex items-center gap-4 pr-5">
-      <button @click="goToProfile" class="bg-gray-100 text-black rounded-full py-1 px-2 font-semibold border-black border-2 hover:bg-black hover:text-white transition-colors w-25">
-        Profile
-      </button>
-      <button @click="goToLogin" class="bg-black text-white rounded-full py-1 px-2 font-semibold border-black border-2 hover:bg-white hover:text-black hover:border-black transition-color w-25">
-        Login
-      </button>
-      <button @click="goToSignup" class="bg-black text-white rounded-full py-1 px-2 font-semibold border-black border-2 hover:bg-white hover:text-black hover:border-black transition-colors w-25">
-        Sign Up
-      </button>
+
+    <div class="flex items-center gap-3">
+      <template v-if="isAuthenticated">
+        <button
+          @click="goToProfile"
+          class="bg-white text-black border-3 border-red-600 rounded-lg py-2 px-4 font-semibold hover:bg-red-600 hover:text-white transition-all"
+        >
+          Profile
+        </button>
+        <button
+          @click="handleLogout"
+          class="bg-red-600 text-white border-3 border-red-600 rounded-lg py-2 px-4 font-semibold hover:bg-white hover:text-red-600 transition-all"
+        >
+          Logout
+        </button>
+      </template>
+      <template v-else>
+        <button
+          @click="goToLogin"
+          class="bg-white text-black border-3 border-red-600 rounded-lg py-2 px-4 font-semibold hover:bg-red-600 hover:text-white transition-all"
+        >
+          Login
+        </button>
+        <button
+          @click="goToSignup"
+          class="bg-red-600 text-white border-3 border-red-600 rounded-lg py-2 px-4 font-semibold hover:bg-white hover:text-red-600 transition-all"
+        >
+          Sign Up
+        </button>
+      </template>
     </div>
   </nav>
 </template>
 
 <script setup>
-  import { useRouter } from 'vue-router'
-  
-  const router = useRouter()
-  
-  const goToHome = () => {
-    router.push('/')
-  }
+import { useRouter } from 'vue-router';
+import { useAuth } from '../../composables/useAuth.js';
 
-  const goToProfile = () => {
-    router.push('/profile')
-  }
+const router = useRouter();
+const { user, isAuthenticated, logout } = useAuth();
 
-  const goToLogin = () => {
-    router.push('/login')
-  }
+const goToHome = () => {
+  router.push('/');
+};
 
-  const goToSignup = () => {
-    router.push('/signup')
-  }
+const goToProfile = () => {
+  router.push('/profile');
+};
+
+const goToLogin = () => {
+  router.push('/login');
+};
+
+const goToSignup = () => {
+  router.push('/signup');
+};
+
+const handleLogout = () => {
+  logout();
+  router.push('/');
+};
 </script>
-
