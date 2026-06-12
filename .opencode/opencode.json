@@ -46,7 +46,8 @@
     "plan": {
       "model": "google-vertex-anthropic/claude-sonnet-4-6@default",
       "temperature": 0.3,
-      "description": "Planning with Claude Sonnet 4.6 via Vertex AI"
+      "description": "Planning with Claude Sonnet 4.6 via Vertex AI",
+      "mode": "subagent"
     },
     "general": {
       "model": "google-vertex-anthropic/claude-sonnet-4-6@default",
